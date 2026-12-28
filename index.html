@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>type-check — Writing Analyzer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>type-check</h1>
+    <p class="tagline">"It analyzed my college essay and said I write at a 6th grade level"</p>
+  </header>
+
+  <div class="main-layout">
+    <div class="editor-panel">
+      <div class="editor-header">
+        <span class="editor-label">Paste or type your text</span>
+        <div class="editor-actions">
+          <button id="sampleBtn" class="btn-secondary">Try Sample</button>
+          <button id="clearBtn" class="btn-secondary">Clear</button>
+        </div>
+      </div>
+      <textarea id="textInput" placeholder="Start typing or paste your text here...&#10;&#10;Analysis updates in real-time as you type." spellcheck="false"></textarea>
+      <div class="editor-footer">
+        <span id="charCount">0 characters</span>
+        <span id="wasmStatus" class="status-loading">Loading WASM...</span>
+      </div>
+    </div>
+
+    <div class="analysis-panel" id="analysisPanel">
+      <div class="grade-badge" id="gradeBadge">
+        <div class="grade-number" id="gradeNumber">—</div>
+        <div class="grade-label" id="gradeLabel">Enter text to analyze</div>
+        <div class="reading-level" id="readingLevel"></div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="stat-value" id="wordCount">0</div>
+          <div class="stat-label">Words</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="sentenceCount">0</div>
+          <div class="stat-label">Sentences</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="readingTime">0s</div>
+          <div class="stat-label">Read Time</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Readability Scores</h3>
+        <div class="score-row">
+          <span class="score-name">Flesch Reading Ease</span>
+          <div class="score-bar"><div class="score-fill" id="fleschBar"></div></div>
+          <span class="score-value" id="fleschValue">—</span>
+        </div>
+        <div class="score-row">
+          <span class="score-name">Flesch-Kincaid Grade</span>
+          <div class="score-bar"><div class="score-fill" id="fkBar"></div></div>
+          <span class="score-value" id="fkValue">—</span>
+        </div>
+        <div class="score-row">
+          <span class="score-name">Gunning Fog</span>
+          <div class="score-bar"><div class="score-fill" id="fogBar"></div></div>
+          <span class="score-value" id="fogValue">—</span>
+        </div>
+        <div class="score-row">
+          <span class="score-name">Coleman-Liau</span>
+          <div class="score-bar"><div class="score-fill" id="clBar"></div></div>
+          <span class="score-value" id="clValue">—</span>
+        </div>
+        <div class="score-row">
+          <span class="score-name">ARI</span>
+          <div class="score-bar"><div class="score-fill" id="ariBar"></div></div>
+          <span class="score-value" id="ariValue">—</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Writing Quality</h3>
+        <div class="quality-grid">
+          <div class="quality-item">
+            <div class="quality-label">Vocabulary Richness</div>
+            <div class="quality-value" id="vocabRichness">—</div>
+            <div class="quality-bar"><div class="quality-fill" id="vocabBar"></div></div>
+          </div>
+          <div class="quality-item">
+            <div class="quality-label">Sentence Variety</div>
+            <div class="quality-value" id="sentenceVariety">—</div>
+            <div class="quality-bar"><div class="quality-fill" id="varietyBar"></div></div>
+          </div>
+          <div class="quality-item">
+            <div class="quality-label">Passive Voice</div>
+            <div class="quality-value" id="passiveCount">—</div>
+            <div class="quality-indicator" id="passiveIndicator"></div>
+          </div>
+          <div class="quality-item">
+            <div class="quality-label">Adverbs</div>
+            <div class="quality-value" id="adverbCount">—</div>
+            <div class="quality-indicator" id="adverbIndicator"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Top Words</h3>
+        <div class="top-words" id="topWords">
+          <span class="empty-state">No data yet</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Sentence Length Distribution</h3>
+        <div class="chart-container" id="sentenceChart"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>Powered by Rust + WebAssembly</span>
+    <span class="sep">·</span>
+    <span>All analysis runs locally in your browser</span>
+  </footer>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

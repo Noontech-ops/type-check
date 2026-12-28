@@ -1,0 +1,15 @@
+{
+  "name": "type-check",
+  "type": "module",
+  "version": "0.1.0",
+  "files": [
+    "type_check_bg.wasm",
+    "type_check.js",
+    "type_check.d.ts"
+  ],
+  "main": "type_check.js",
+  "types": "type_check.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}
